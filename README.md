@@ -1,51 +1,35 @@
-# iFit AI Fitness Platform
+# iFit: AI Fitness Coach (Pose Trainer + Meal Planner)
 
-## Project Overview
+A Flask-based fitness project with two parts: a webcam exercise trainer that counts reps with voice feedback, and a meal and calorie planner.
 
-iFit is an AI-powered fitness platform that applies machine learning techniques to analyze fitness-related data and provide intelligent insights.
+## What it does
 
-The project focuses on using data-driven approaches to support fitness analysis, prediction, and personalized recommendations.
+**Pose trainer (`train.py`, `train.html`)**: reads your webcam with a YOLO11 pose model (`yolo11n-pose.pt`, included), computes joint angles, counts push-ups and arm raises, and speaks feedback (`pyttsx3`). Modes: normal, combine, push-up.
 
----
+**Meal planner (`app.py`, `meals.py`, `main.html`)**: takes age, gender, height, weight, activity level and goal (lose or gain weight), estimates daily calorie needs, and suggests meals with portion sizes from `ingredients_data.json`. Runs on port 5005.
 
-## Objectives
+Other files: `pose.py` is an earlier MediaPipe prototype, `collect_pose_data.py` records pose samples to CSV (`pose_data.csv` is empty, so no model is trained from data), `recovery.py` and `BioAge.html` are experiments.
 
-- Build an intelligent fitness analysis system.
-- Apply machine learning techniques to fitness-related data.
-- Develop a workflow for data preprocessing, model training, and prediction.
-- Provide insights that support better fitness decisions.
+## Quick start
 
----
+Needs Python 3.9+ and a webcam for the trainer.
 
-## Features
+```bash
+git clone https://github.com/M1rwvn/ifit-pose-analysis-ai
+cd ifit-pose-analysis-ai
+pip install -r requirements.txt flask
+python app.py      # meal planner at http://localhost:5005
+python train.py    # pose trainer
+```
 
-- Data preprocessing and analysis.
-- Machine learning model implementation.
-- Fitness-related prediction and analysis.
-- Model evaluation and performance measurement.
-- Data visualization and insights generation.
+## Status and limits
 
----
+- No measured accuracy: rep counting uses fixed angle thresholds, not a trained classifier, and was not benchmarked.
+- The meal planner gives general estimates, not medical or dietary advice.
+- `requirements.txt` was missing `flask` and lists `pyaudio`, which needs system audio libraries to install.
+- An earlier README described a scikit-learn prediction pipeline and a Jupyter workflow. Neither exists in the code, so it was removed.
+- The repo carries design assets and fonts (about 10 MB with the 6 MB model). Nothing was removed.
 
-## Technologies & Tools Used
+## License
 
-### Programming Language
-- Python
-
-### Machine Learning
-- Scikit-learn
-- Machine Learning Algorithms
-
-### Data Processing
-- Pandas
-- NumPy
-
-### Visualization
-- Matplotlib
-
-### Development Environment
-- Jupyter Notebook
-
----
-
-## Project Workflow
+MIT, see `LICENSE`. Fonts (Poppins, Archivo Black) keep their own open licenses.
