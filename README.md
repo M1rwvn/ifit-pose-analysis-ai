@@ -33,3 +33,51 @@ python train.py    # pose trainer
 ## License
 
 MIT, see `LICENSE`. Fonts (Poppins, Archivo Black) keep their own open licenses.
+
+## Screenshots
+
+The landing page and the calculators are static pages rendered as committed; the meal planner screenshot is the Flask app (`app.py`) running locally with a real generated plan.
+
+### Landing page (`web1.html`)
+
+![iFit landing page: hero with the trainer character and the five feature cards](docs/screenshots/landing-page.png)
+
+### Meal planner (`app.py` + `main.html`, running locally)
+
+Real run with age 21, male, 175 cm, 70 kg, moderately active, goal "lose weight", 4 meals:
+
+![Meal planner form with those inputs filled in](docs/screenshots/meal-planner-form.png)
+
+![Generated plan: 2125 kcal target with breakfast, lunch, snack and dinner picked from ingredients_data.json](docs/screenshots/meal-planner-result.png)
+
+### Biological Age calculator (`BioAge.html`)
+
+![Biological Age calculator form](docs/screenshots/bioage-calculator.png)
+
+The pose trainer (`train.py` / `train.html`) needs a webcam, so it has no screenshot here.
+
+### Design assets in this repo
+
+Used on the landing page (`web1.html`):
+
+| Asset | Shows | Where on the page |
+|---|---|---|
+| <img src="image-removebg-preview%20%2813%29%20%281%29.png" width="100"> | 3D trainer character lifting dumbbells | hero image |
+| <img src="dumbbell.png" width="60"> | heart, pulse line and dumbbell icon | "Biological Age" card |
+| <img src="exercise.png" width="60"> | hand gripping a dumbbell icon | "Recorded Training Plans" card |
+| <img src="healthy-food.png" width="60"> | milk, apple and bread icon | "Smart Meal Plans" card |
+| <img src="exercise%20%281%29.png" width="60"> | cartoon trainer lifting a barbell icon | "AI Form correction" and "AI Exercise Counter" cards |
+
+Committed but not referenced by the current pages:
+
+| Asset | Shows |
+|---|---|
+| <img src="35707069711%20%281%29.png" width="100"> | the same trainer character, large version |
+| <img src="O15_31.png" width="60"> | trainer character, small PNG |
+| <img src="O15_31.jpg" width="60"> | trainer character, small JPG |
+| <img src="image-removebg-preview%20%2813%29.png" width="100"> | trainer character cutout (the landing page uses the larger "(1)" copy) |
+| <img src="Saly-1.png" width="100"> | 3D illustration: person riding a rocket with a laptop |
+| <img src="Saly-38.png" width="100"> | 3D illustration: figure with a laptop |
+| <img src="Saly-44.png" width="100"> | 3D illustration: globe with location pins |
+| <img src="health.webp" width="60"> | 3D icon: diet checklist with a carrot |
+| <img src="hhh.webp" width="60"> | 3D icon: alarm clock |
